@@ -71,6 +71,7 @@ func TestDryRunRejectsIncompatibleInputs(t *testing.T) {
 	}
 }
 
+// TestDryRunRejectsSystemManagedSourceNamespace verifies dry-run refuses a managed namespace that resolves back to the source.
 func TestDryRunRejectsSystemManagedSourceNamespace(t *testing.T) {
 	scheme := runtime.NewScheme()
 	for _, register := range []func(*runtime.Scheme) error{corev1.AddToScheme, operatorsv1.AddToScheme, operatorsv1alpha1.AddToScheme, ocv1.AddToScheme, apiextensionsv1.AddToScheme} {
@@ -130,7 +131,9 @@ func TestDryRunRejectsSystemManagedSourceNamespace(t *testing.T) {
 			Status: apiextensionsv1.ConditionTrue,
 		}}},
 	}
-	c := fake.NewClientBuilder().WithScheme(scheme).WithObjects(sub, csv, catalog, operatorGroup, cosCRD, ceCRD).Build()
+	codCRD := cosCRD.DeepCopy()
+	codCRD.Name = "clusterobjectdeployments.olm.operatorframework.io"
+	c := fake.NewClientBuilder().WithScheme(scheme).WithObjects(sub, csv, catalog, operatorGroup, cosCRD, codCRD, ceCRD).Build()
 	m := migration.NewMigrator(c, nil)
 	cmd := &cobra.Command{}
 	cmd.SetContext(t.Context())
