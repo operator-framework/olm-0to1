@@ -3,7 +3,7 @@ module github.com/operator-framework/olm-0to1
 go 1.26.5
 
 require (
-	github.com/operator-framework/api v0.46.0
+	github.com/operator-framework/api v0.47.1
 	github.com/operator-framework/library-olm v0.0.0-20261106161031-4c37ce218c2e
 	github.com/operator-framework/operator-controller v1.12.1-0.20261106151730-77754d81ea01
 	github.com/spf13/cobra v1.10.2
